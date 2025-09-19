@@ -38,7 +38,7 @@ export const DiagramViewer = ({
     (params: Connection) => setEdges((eds) => addEdge(params, eds)),
     [setEdges]
   );
-
+  
   const onNodeClickHandler = useCallback((event: React.MouseEvent, node: Node) => {
     onNodeClick?.(node as ERDiagramNode);
   }, [onNodeClick]);

@@ -50,7 +50,7 @@ export const FileUpload = ({ onFileUpload, className }: FileUploadProps) => {
             <input
               type="file"
               className="hidden"
-              accept=".pdf,.doc,.docx,.txt"
+              accept=".txt"
               onChange={handleFileSelect}
             />
           </label>

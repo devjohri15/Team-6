@@ -1,12 +1,14 @@
-import { useState, useRef, useEffect } from 'react';
-import { Send, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { Loader2, Upload } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { MessageBubble } from './MessageBubble';
 import { FileUpload } from './FileUpload';
 import { Message } from '@/types';
 import { motion } from 'framer-motion';
+import { IoMdSend } from "react-icons/io";
+import {Tooltip} from "antd"
+
 
 interface ChatWindowProps {
   messages: Message[];
@@ -37,11 +39,18 @@ export const ChatWindow = ({
         if (inputValue.toLowerCase().includes('diagram') || inputValue.toLowerCase().includes('er')) {
           onGenerateERDiagram?.();
         } else {
-          // This will be handled by the parent component
         }
       }, 1000);
     }
   };
+
+  const handleFileSelect = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length > 0) {
+      onFileUpload(files[0]);
+    }
+  }, [onFileUpload]);
+  
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -87,7 +96,7 @@ export const ChatWindow = ({
       </ScrollArea>
 
       <form onSubmit={handleSubmit} className="p-4 border-t">
-        <div className="flex space-x-2">
+        <div className="flex space-x-2 items-center justify-center">
           <Input
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
@@ -95,13 +104,26 @@ export const ChatWindow = ({
             className="flex-1"
             disabled={isLoading}
           />
-          <Button type="submit" size="icon" disabled={!inputValue.trim() || isLoading}>
+          {/* //upload a file in txt format */}
+          <Tooltip title="Upload a file in txt format">
+            <label className="cursor-pointer">
+            <Upload className="h-6 w-6" />
+            <input
+              type="file"
+              className="hidden"
+              accept=".txt"
+              onChange={handleFileSelect}
+            />
+          </label>
+          </Tooltip>
+          {/* Send a message */}
+          <Tooltip title="Send a message">
             {isLoading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-6 w-6 animate-spin" />
             ) : (
-              <Send className="h-4 w-4" />
+              <IoMdSend className="h-6 w-6"  />
             )}
-          </Button>
+          </Tooltip>
         </div>
       </form>
     </motion.div>

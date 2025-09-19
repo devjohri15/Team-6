@@ -144,6 +144,7 @@ function App() {
         );
     }
   };
+  
 
   // if (currentFlow === 'success') {
   //   return (
@@ -191,7 +192,6 @@ function App() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Modal */}
         <ExcludedFeaturesModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}

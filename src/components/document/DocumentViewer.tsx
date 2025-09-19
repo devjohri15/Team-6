@@ -109,7 +109,7 @@ export const DocumentViewer = ({ flowData, selectedNode }: DocumentViewerProps) 
               </CardContent>
             </Card>
 
-            {flowData.trdResult.technicalSpecs && (
+            {/* {flowData.trdResult.technicalSpecs && (
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center">
@@ -150,9 +150,9 @@ export const DocumentViewer = ({ flowData, selectedNode }: DocumentViewerProps) 
                   </div>
                 </CardContent>
               </Card>
-            )}
+            )} */}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-sm flex items-center">
@@ -180,7 +180,7 @@ export const DocumentViewer = ({ flowData, selectedNode }: DocumentViewerProps) 
                   </Badge>
                 </CardContent>
               </Card>
-            </div>
+            </div> */}
           </div>
         </ScrollArea>
       </motion.div>
